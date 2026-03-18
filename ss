@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
-CONFIG_FILES="$HOME/.ssh/config $HOME/.ssh/config.d/*"
+CONFIG_FILES="$HOME/.ssh/config.d/*"
 HISTORY_FILE="$HOME/.ssh/ss_history"
+
+if [ "$1" = "update" ]; then
+  git -C "$HOME/.ss-tool" pull
+  exit 0
+fi
 
 hosts=$(grep -h "^Host " $CONFIG_FILES 2>/dev/null \
   | awk '{for(i=2;i<=NF;i++) print $i}' \
